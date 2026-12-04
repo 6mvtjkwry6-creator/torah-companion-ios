@@ -1,0 +1,37 @@
+workflows:
+  torah-ios:
+    name: Torah Companion iOS (TestFlight)
+    max_build_duration: 60
+    instance_type: mac_mini_m2
+    integrations:
+      app_store_connect: WhosRight ASC
+    environment:
+      ios_signing:
+        distribution_type: app_store
+        bundle_identifier: com.base6a68c50a8b3531c8a0f73633.app
+      vars:
+        XCODE_PROJECT: "TorahCompanion.xcodeproj"
+        XCODE_SCHEME: "TorahCompanion"
+      xcode: latest
+    scripts:
+      - name: Prepare assets and generate project
+        script: |
+          bash prepare.sh
+          brew install xcodegen
+          xcodegen generate
+      - name: Use signing profiles
+        script: xcode-project use-profiles
+      - name: Set build number
+        script: agvtool new-version -all $(($BUILD_NUMBER + 1))
+      - name: Build the app
+        script: |
+          xcode-project build-ipa \
+            --project "$XCODE_PROJECT" \
+            --scheme "$XCODE_SCHEME"
+    artifacts:
+      - build/ios/ipa/*.ipa
+      - /tmp/xcodebuild_logs/*.log
+    publishing:
+      app_store_connect:
+        auth: integration
+        submit_to_testflight: false
