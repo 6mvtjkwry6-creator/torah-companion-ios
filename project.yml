@@ -1,0 +1,43 @@
+name: TorahCompanion
+options:
+  bundleIdPrefix: com.base6a68c50a8b3531c8a0f73633
+  deploymentTarget:
+    iOS: "16.0"
+settings:
+  base:
+    SWIFT_VERSION: "5.0"
+    VERSIONING_SYSTEM: apple-generic
+    CURRENT_PROJECT_VERSION: "1"
+    MARKETING_VERSION: "1.0"
+    DEVELOPMENT_TEAM: WW99YMYDCM
+    TARGETED_DEVICE_FAMILY: "1,2"
+    ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+targets:
+  TorahCompanion:
+    type: application
+    platform: iOS
+    sources:
+      - TorahCompanion
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.base6a68c50a8b3531c8a0f73633.app
+        GENERATE_INFOPLIST_FILE: NO
+        INFOPLIST_FILE: TorahCompanion/Info.plist
+    info:
+      path: TorahCompanion/Info.plist
+      properties:
+        CFBundleDisplayName: Torah Companion
+        CFBundleShortVersionString: "$(MARKETING_VERSION)"
+        CFBundleVersion: "$(CURRENT_PROJECT_VERSION)"
+        ITSAppUsesNonExemptEncryption: false
+        UILaunchScreen:
+          UIColorName: LaunchBG
+        UISupportedInterfaceOrientations:
+          - UIInterfaceOrientationPortrait
+        UISupportedInterfaceOrientations~ipad:
+          - UIInterfaceOrientationPortrait
+          - UIInterfaceOrientationPortraitUpsideDown
+          - UIInterfaceOrientationLandscapeLeft
+          - UIInterfaceOrientationLandscapeRight
+        NSCameraUsageDescription: Used only if you choose to take a photo inside Torah Companion.
+        NSMicrophoneUsageDescription: Used only if you choose to record audio inside Torah Companion.
